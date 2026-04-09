@@ -1,10 +1,5 @@
 import apiClient from './client'
 
-export async function fetchBrands() {
-  const { data } = await apiClient.get('/brands')
-  return data
-}
-
 export async function createBrand(payload) {
   const { data } = await apiClient.post('/brands', payload)
   return data
@@ -34,11 +29,6 @@ export async function addStock(payload) {
   return data
 }
 
-export async function sellStock(payload) {
-  const { data } = await apiClient.post('/products/move-out', payload)
-  return data
-}
-
 export async function moveOutStock(payload) {
   const { data } = await apiClient.post('/products/move-out', payload)
   return data
@@ -65,9 +55,4 @@ export async function markNotificationRead(notificationId) {
 
 export async function markAllNotificationsRead() {
   await apiClient.patch('/notifications/read-all')
-}
-
-export async function fetchDashboard() {
-  const { data } = await apiClient.get('/dashboard')
-  return data
 }
